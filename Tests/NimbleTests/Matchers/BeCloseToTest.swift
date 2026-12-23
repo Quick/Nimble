@@ -148,6 +148,30 @@ final class BeCloseToTest: XCTestCase {
         }
     }
 
+    func testBeCloseToCollectionWithDifferentIndices() {
+        let actual: ArraySlice<Double> = [0.0, 1.1, 2.2][1...]
+        let expected: ArraySlice<Double> = [1.10005, 2.20005][...]
+
+        expect(actual).to(beCloseTo(expected))
+        expect(expected).to(beCloseTo(actual))
+        expect(actual) ≈ expected
+        expect(actual).to(beCloseTo([1.2, 2.3][...], within: 0.1))
+
+        let values = [0.0, 1.0, 2.0]
+        failsWithErrorMessage(
+            "expected to be close to <ArraySlice([0.0, 1.0])> (each within 0.1), got <ArraySlice([1.0, 2.0])>"
+        ) {
+            expect(values[1...]).to(beCloseTo(values[..<2], within: 0.1))
+        }
+
+        expect(values[3...]).to(beCloseTo(values[..<0]))
+        failsWithErrorMessage(
+            "expected to be close to <ArraySlice([1.0])> (each within 0.1), got <ArraySlice([1.0, 2.0])>"
+        ) {
+            expect(values[1...]).to(beCloseTo(values[1..<2], within: 0.1))
+        }
+    }
+
     // https://github.com/Quick/Nimble/issues/831
     func testCombinationWithAllPass() {
         let values: [NSNumber] = [0]

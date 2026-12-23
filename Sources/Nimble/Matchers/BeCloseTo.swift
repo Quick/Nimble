@@ -110,7 +110,8 @@ public func beCloseTo<Value: FloatingPoint, Values: Collection>(
             return .doesNotMatch
         }
 
-        for index in actualValues.indices where abs(actualValues[index] - expectedValues[index]) > delta {
+        for (actual, expected) in zip(actualValues, expectedValues)
+        where abs(actual - expected) > delta {
             return .doesNotMatch
         }
         return .matches
